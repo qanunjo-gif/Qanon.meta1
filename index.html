@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QanunJo | Premium Edition</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;800&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --gold: #d4af37; 
+            --charcoal: #2d2d2d; /* رمادي فحمي */
+            --silver-grey: #f4f4f4; /* رمادي فاتح للخلفيات */
+        }
+        body { font-family: 'Tajawal', sans-serif; background: var(--silver-grey); overflow: hidden; }
+        
+        /* تدرج الرمادي والذهبي */
+        .bg-charcoal { background-color: var(--charcoal); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        
+        .active-link { 
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.2) 0%, transparent 100%); 
+            border-right: 4px solid var(--gold); 
+            color: var(--gold) !important; 
+        }
+
+        .ai-center-box {
+            background: rgba(45, 45, 45, 0.98);
+            border: 2px solid var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-gold {
+            background-color: var(--gold);
+            color: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+        .btn-gold:hover {
+            background-color: #bfa030;
+            transform: translateY(-2px);
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body class="flex h-screen">
+
+    <div id="entrance" class="fixed inset-0 z-[9999] bg-charcoal flex flex-col items-center justify-center p-6">
+        <img src="https://i.ibb.co/LzN230M/WhatsApp-Image-2026-02-09-at-11-29-53-AM.jpg" class="w-44 h-44 rounded-full border-4 border-gold shadow-2xl mb-8">
+        <h1 class="text-4xl font-black text-white mb-2 italic">Qanun<span class="text-gold">Jo</span></h1>
+        <p class="text-gray-400 mb-10 text-sm tracking-[0.3em]">ELITE LEGAL TECHNOLOGY</p>
+        
+        <div class="flex flex-wrap justify-center gap-6">
+            <button onclick="launch('lawyer')" class="px-12 py-4 border border-gold text-gold rounded-full font-bold hover:bg-gold hover:text-charcoal transition">بوابة المحامي</button>
+            <button onclick="launch('student')" class="px-12 py-4 border border-gold text-gold rounded-full font-bold hover:bg-gold hover:text-charcoal transition">بوابة الطالب</button>
+            <button onclick="launch('client')" class="px-12 py-4 border border-gold text-gold rounded-full font-bold hover:bg-gold hover:text-charcoal transition">بوابة الموكل</button>
+        </div>
+    </div>
+
+    <aside id="sidebar" class="w-72 bg-charcoal text-white p-8 hidden flex flex-col">
+        <div class="flex items-center gap-4 mb-12">
+            <img src="https://i.ibb.co/LzN230M/WhatsApp-Image-2026-02-09-at-11-29-53-AM.jpg" class="w-12 h-12 rounded-full border border-gold">
+            <span class="text-2xl font-black text-gold">QanunJo</span>
+        </div>
+        <nav id="nav-items" class="flex-1 space-y-4"></nav>
+        <button onclick="location.reload()" class="text-gray-500 hover:text-gold transition text-xs text-right mt-10">خروج من المنصة</button>
+    </aside>
+
+    <main id="main" class="flex-1 hidden flex flex-col overflow-hidden">
+        <header class="h-20 bg-white border-b border-gray-200 flex items-center justify-between px-10 shadow-sm">
+            <h2 id="title" class="text-xl font-black text-gray-700 uppercase tracking-widest">الرئيسية</h2>
+            <div id="badge" class="px-4 py-1 rounded-full text-[10px] font-bold border border-gold text-gold uppercase"></div>
+        </header>
+
+        <div id="view" class="flex-1 p-10 overflow-y-auto">
+            </div>
+    </main>
+
+    <div id="ai-hub" class="fixed inset-0 z-[10000] bg-black/90 hidden flex items-center justify-center p-4">
+        <div class="w-full max-w-2xl ai-center-box rounded-[3rem] p-10 flex flex-col">
+            <div class="flex justify-between items-center mb-10">
+                <h3 class="text-gold font-black text-2xl italic"><i class="fas fa-robot ml-3"></i>Qanun AI Central</h3>
+                <button onclick="toggleAI(false)" class="text-gray-500 text-2xl hover:text-white"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div id="ai-display" class="flex-1 bg-black/50 rounded-3xl mb-8 flex flex-col items-center justify-center text-center p-6 border border-white/5">
+                <div id="cam-box" class="hidden w-full h-full rounded-2xl relative overflow-hidden bg-gray-900 border-2 border-gold/30">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gold shadow-[0_0_15px_gold] animate-pulse"></div>
+                    <i class="fas fa-file-invoice text-white/5 text-[100px] absolute inset-0 flex items-center justify-center"></i>
+                </div>
+                <p id="ai-status" class="text-gray-400 font-bold italic">أنا جاهز لتحليل قضيتك، يرجى اختيار وسيلة التواصل</p>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-8">
+                <button onclick="aiAction('camera')" class="w-16 h-16 rounded-full border border-gold text-gold hover:bg-gold hover:text-charcoal transition"><i class="fas fa-camera text-xl"></i></button>
+                <button onclick="aiAction('voice')" class="w-16 h-16 rounded-full border border-gold text-gold hover:bg-gold hover:text-charcoal transition"><i class="fas fa-microphone text-xl"></i></button>
+                <button onclick="aiAction('call')" class="w-16 h-16 rounded-full border border-gold text-gold hover:bg-gold hover:text-charcoal transition"><i class="fas fa-video text-xl"></i></button>
+            </div>
+
+            <div class="flex gap-4">
+                <input type="text" placeholder="اكتب سؤالك القانوني هنا..." class="flex-1 bg-white/5 border border-white/10 p-4 rounded-2xl text-white outline-none focus:border-gold">
+                <button onclick="alert('تم إرسال السؤال للتحليل')" class="btn-gold px-8 rounded-2xl font-black italic">إرسال</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRole = '';
+        const menuData = {
+            lawyer: { label: 'Advocate Account', items: [{t:'الأداء المالي', i:'wallet'}, {t:'محلل الوثائق AI', i:'file-shield'}, {t:'القضايا والدردشة', i:'gavel'}]},
+            student: { label: 'Scholar Account', items: [{t:'مركز الاختبارات', i:'pen-fancy'}, {t:'مساعد الدراسة AI', i:'brain'}, {t:'المكتبة القانونية', i:'book'}]},
+            client: { label: 'Client Account', items: [{t:'المحامون المتاحون', i:'search'}, {t:'استشارة AI فورية', i:'magic'}, {t:'الدردشات', i:'comments'}]}
+        };
+
+        function launch(r) {
+            currentRole = r;
+            document.getElementById('entrance').classList.add('hidden');
+            document.getElementById('sidebar').classList.remove('hidden');
+            document.getElementById('main').classList.remove('hidden');
+            document.getElementById('badge').innerText = menuData[r].label;
+            
+            const nav = document.getElementById('nav-items');
+            nav.innerHTML = menuData[r].items.map(m => `
+                <div onclick="render('${m.t}')" id="${m.t}" class="nav-item p-4 cursor-pointer flex items-center gap-4 transition hover:text-gold">
+                    <i class="fas fa-${m.i} w-6 text-center"></i>
+                    <span class="font-bold text-sm">${m.t}</span>
+                </div>
+            `).join('');
+            render(menuData[r].items[0].t);
+        }
+
+        function render(page) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active-link'));
+            const active = document.getElementById(page);
+            if(active) active.classList.add('active-link');
+            
+            document.getElementById('title').innerText = page;
+            const view = document.getElementById('view');
+
+            if (page === 'الأداء المالي') {
+                view.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-charcoal p-10 rounded-[3rem] text-white shadow-2xl">
+                            <p class="text-gold text-xs font-bold uppercase mb-4 tracking-widest">Net Revenue</p>
+                            <h3 class="text-5xl font-black italic">2,450.00 JOD</h3>
+                        </div>
+                        <div class="bg-white p-10 rounded-[3rem] border border-gray-200">
+                            <p class="text-gray-400 text-xs font-bold uppercase mb-4 tracking-widest">Active Chats</p>
+                            <h3 class="text-5xl font-black text-charcoal">92%</h3>
+                            <div class="w-full bg-gray-100 h-1 mt-6"><div class="bg-gold h-full" style="width:92%"></div></div>
+                        </div>
+                    </div>`;
+            } else if (page === 'مركز الاختبارات') {
+                view.innerHTML = `
+                    <div class="max-w-xl mx-auto bg-white p-10 rounded-[3rem] border border-gray-200 shadow-xl">
+                        <h4 class="font-black text-center mb-8 text-charcoal italic border-b pb-4">Quiz: القانون الدستوري</h4>
+                        <p class="mb-6 font-bold text-gray-700">ما هي مدة مجلس النواب وفقاً للدستور الأردني؟</p>
+                        <div class="space-y-3">
+                            <button onclick="alert('إجابة صحيحة')" class="w-full p-4 border rounded-2xl hover:border-gold hover:text-gold transition text-right">أ- أربع سنوات شمسية</button>
+                            <button onclick="alert('إجابة خاطئة')" class="w-full p-4 border rounded-2xl hover:border-red-500 transition text-right">ب- سنتان</button>
+                        </div>
+                    </div>`;
+            } else if (page.includes('AI')) {
+                view.innerHTML = `
+                    <div class="flex flex-col items-center justify-center p-20 text-center">
+                        <div class="w-32 h-32 bg-charcoal rounded-full flex items-center justify-center text-gold text-5xl mb-8 shadow-2xl border-2 border-gold/50"><i class="fas fa-robot"></i></div>
+                        <h3 class="text-2xl font-black text-charcoal mb-4 italic uppercase">Qanun AI Interface</h3>
+                        <p class="text-gray-400 mb-10 max-w-sm">مركز المعالجة القانونية بالذكاء الاصطناعي متاح الآن لبدء الجلسة التفاعلية</p>
+                        <button onclick="toggleAI(true)" class="btn-gold px-12 py-4 rounded-full font-black shadow-lg">فتح الجلسة</button>
+                    </div>`;
+            } else {
+                view.innerHTML = `<div class="p-20 text-center opacity-10"><i class="fas fa-folder-open text-8xl"></i></div>`;
+            }
+        }
+
+        function toggleAI(show) { document.getElementById('ai-hub').classList.toggle('hidden', !show); }
+
+        function aiAction(type) {
+            const cam = document.getElementById('cam-box');
+            const status = document.getElementById('ai-status');
+            
+            if(type === 'camera') {
+                cam.classList.remove('hidden');
+                status.innerText = "جاري مسح الوثيقة ضوئياً وتحليل المواد القانونية...";
+                setTimeout(() => { alert("تم تحليل المستند! AI يوصي بالمادة 12 من قانون التجارة."); cam.classList.add('hidden'); }, 3000);
+            } else if (type === 'voice') {
+                status.innerText = "AI مستعد للاستماع.. تحدث الآن";
+            } else if (type === 'call') {
+                status.innerText = "جاري تشفير المكالمة مع المساعد الذكي..";
+            }
+        }
+    </script>
+</body>
+</html>
